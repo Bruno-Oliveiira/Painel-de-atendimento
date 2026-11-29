@@ -1,9 +1,6 @@
 # 🎄 Painel de Atendimento - Parque de Diversões (Edição de Natal)
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+
 
 > Sistema interativo de gerenciamento de fila virtual para atrações de parque de diversões, desenvolvido com temática natalina, emissão de senhas diferenciadas, histórico rolável e controles de atendimento.
 
@@ -36,36 +33,7 @@ Esta versão conta com uma **interface temática de Natal** (tons de vermelho fe
 - **JavaScript (ES6+)**: Lógica de gerenciamento de fila, controle de estado e manipuladores de eventos.
 - **Bootstrap 5**: Framework para layout responsivo e componentes visuais.
 - **jQuery**: Manipulação simplificada do DOM.
-
----
-
-## 📂 Estrutura do Repositório
-
-```text
-├── Painel_versao_final.html  # Arquivo principal do painel interativo
-├── assets/                   # Recursos de mídia (vídeos, áudios e imagens)
-│   ├── audio/                # Sinal sonoro de chamada de senha
-│   └── video/                # Vídeos demonstrativos para o carrossel
-└── README.md                 # Documentação do projeto
-```
-
----
-
-## 🔧 Como Executar o Projeto
-
-1. **Clonar o Repositório**:
-   ```bash
-   git clone https://github.com/seu-usuario/nome-do-repositorio.git
-   ```
-
-2. **Navegar até a pasta do projeto**:
-   ```bash
-   cd nome-do-repositorio
-   ```
-
-3. **Abrir a aplicação**:
-   - Basta dar um duplo clique no arquivo `Painel_versao_final.html` para abri-lo diretamente em qualquer navegador moderno (Chrome, Edge, Firefox, Safari).
-   - Não é necessária a instalação de servidores ou dependências externas.
+- **IA (Gemini e Chat GPT): Usada para alterar e acrescentar algumas modificações no projeto
 
 ---
 
@@ -77,6 +45,6 @@ Projeto desenvolvido com base nas diretrizes de sistemas de atendimento e otimiz
 
 ## 👤 Autor
 
-Desenvolvido por **Seu Nome**  
-- GitHub: [@seu-usuario](https://github.com/seu-usuario)
-- LinkedIn: [Seu Perfil](https://linkedin.com/in/seu-perfil)
+Desenvolvido por **Bruno Oliveira**  
+- GitHub: [@sBruno-Oliveiira] (https://github.com/Bruno-Oliveiira))
+  
