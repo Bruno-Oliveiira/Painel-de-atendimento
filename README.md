@@ -33,7 +33,7 @@ Esta versão conta com uma **interface temática de Natal** (tons de vermelho fe
 - **JavaScript (ES6+)**: Lógica de gerenciamento de fila, controle de estado e manipuladores de eventos.
 - **Bootstrap 5**: Framework para layout responsivo e componentes visuais.
 - **jQuery**: Manipulação simplificada do DOM.
-- **IA (Gemini e Chat GPT): Usada para alterar e acrescentar algumas modificações no projeto
+- **IA (Gemini e Chat GPT)**: Usada para alterar e acrescentar algumas modificações no projeto
 
 ---
 
