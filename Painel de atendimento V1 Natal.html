@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Parque de Diversões - Fila Virtual Mágica de Natal</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=B-3FwCEGEv2HYVvLjYHCMuCtNHPr_A9mQbg44h9NAGF7K5v7Memaa5_rycIhsDZHR-ywG6B6AXYMpE1cQJjeLV1pYXp07n3LfdyFokNbr3YicJ6yehz1un4-iaikjI_YnA97GgtP5jOsiR1ZTiU57mpu6xV88xOrQT25Kf6brXP6G_Str3E0Thlq4zLDjp-WHu_3nsjKKnyCV6BGD3D_EDBf1gmVL7hqttbQFqVYFFjWww6quIShvkuGA0gXjjSumfHBStAHtSY2_DAIsv1wuuxMX3NyrdJ9d5VNKhLRqbw" charset="UTF-8"></script><style>
+    /* =========================================================================
+       1. TOKENS DE DESIGN (Canopy adaptado ao tema Natalino)
+       ========================================================================= */
+    :root {
+      color-scheme: light;
+
+      /* Superfícies e neve */
+      --background: #FAF8F5;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F2EDE4;
+      --surface-container-high: #E6DFD3;
+
+      /* Tipografia e tintas */
+      --on-surface: #1F2921;
+      --on-surface-variant: #4A564D;
+
+      /* Linhas e bordas */
+      --outline: #737872;
+      --outline-variant: #D9D2C5;
+
+      /* Verde Floresta (Ações de entrada e destaque positivo) */
+      --primary: #2E7D32;
+      --primary-hover: #1B5E20;
+      --on-primary: #FFFFFF;
+      --primary-container: #E8F5E9;
+      --on-primary-container: #1B5E20;
+
+      /* Vermelho Natalino (Cabeçalho, atendimento e chamada) */
+      --accent-red: #C0392B;
+      --accent-red-dark: #B71C1C;
+      --on-accent-red: #FFFFFF;
+      --accent-red-soft: #FDECEA;
+      --on-accent-red-soft: #8E1B12;
+
+      /* Dourado Sutil (Detalhes festivos e metadados) */
+      --tertiary: #8A5E10;
+      --tertiary-container: #FDF6E2;
+      --on-tertiary-container: #634207;
+      --gold-border: #D4AF37;
+
+      /* Cores semânticas e neutros */
+      --secondary: #4A564D;
+      --positive: #2E7D32;
+      --warning: #8A5E10;
+      --error: #B71C1C;
+      --on-error: #FFFFFF;
+      --focus: #2E7D32;
+
+      /* Paleta de ilustrações da mídia */
+      --media-night: #1B3B2B;
+      --media-snow: #FFFFFF;
+      --media-gold-bright: #F3C64F;
+      --media-red-bright: #E04B3D;
+
+      /* Fontes */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Raios e efeitos */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+      --shadow-soft: 0 4px 20px rgb(31 41 33 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(31 41 33 / 0.10);
+      --border-soft: 1px solid rgb(217 210 197 / 0.85);
+      --border-gold: 1px solid rgb(212 175 55 / 0.55);
+      --focus-glow: 0 0 0 3px rgb(46 125 50 / 0.28);
+      --header-gradient: linear-gradient(135deg, #B71C1C 0%, #C0392B 60%, #9E2419 100%);
+      --snow-dot: rgb(255 255 255 / 0.22);
+      --snow-dot-soft: rgb(255 255 255 / 0.12);
+      --header-pill-bg: rgb(255 255 255 / 0.14);
+      --header-pill-bg-hover: rgb(255 255 255 / 0.24);
+      --header-pill-border: 1px solid rgb(255 255 255 / 0.28);
+
+      /* Escala tipográfica (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Escala de espaçamento (base 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Movimento */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* =========================================================================
+       2. RESET E ESTRUTURA BASE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       3. CABEÇALHO FESTIVO COM RELÓGIO E NEVE SUTIL
+       ========================================================================= */
+    .festive-header {
+      position: relative;
+      overflow: hidden;
+      background: var(--header-gradient);
+      color: var(--on-accent-red);
+      border-bottom: 3px solid var(--gold-border);
+      padding: var(--space-lg) var(--space-lg);
+    }
+
+    /* Flocos de neve decorativos sutis (CSS puro, sem poluição visual) */
+    .snow-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 28%, var(--snow-dot) 2px, transparent 3px),
+        radial-gradient(circle at 28% 72%, var(--snow-dot-soft) 3px, transparent 4px),
+        radial-gradient(circle at 46% 20%, var(--snow-dot) 1.5px, transparent 2.5px),
+        radial-gradient(circle at 68% 65%, var(--snow-dot-soft) 2.5px, transparent 3.5px),
+        radial-gradient(circle at 84% 30%, var(--snow-dot) 2px, transparent 3px),
+        radial-gradient(circle at 93% 78%, var(--snow-dot-soft) 3px, transparent 4px);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      background-color: var(--header-pill-bg);
+      border: var(--header-pill-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-accent-red);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .header-utilities {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .clock-pill {
+      background-color: var(--header-pill-bg);
+      border: var(--header-pill-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.25;
+    }
+
+    .clock-date {
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      opacity: 0.92;
+      text-transform: capitalize;
+    }
+
+    .clock-time {
+      font-family: var(--font-label);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-header-sound {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--header-pill-bg);
+      border: var(--header-pill-border);
+      color: var(--on-accent-red);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-header-sound:hover {
+      background-color: var(--header-pill-bg-hover);
+    }
+
+    .btn-header-sound:focus-visible {
+      outline-color: var(--on-accent-red);
+    }
+
+    /* =========================================================================
+       4. LAYOUT PRINCIPAL E CARTÕES
+       ========================================================================= */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: var(--space-lg);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    /* =========================================================================
+       5. PAINEL PRINCIPAL (DESTAQUE) E CONTROLES DE SENHA
+       ========================================================================= */
+    .hero-panel {
+      display: grid;
+      gap: var(--space-lg);
+      border-top: 4px solid var(--gold-border);
+    }
+
+    .hero-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .queue-summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: var(--border-gold);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .display-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .display-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+
+    .display-box.is-current {
+      background-color: var(--accent-red-soft);
+      border: 2px solid var(--accent-red);
+    }
+
+    .display-box.is-last {
+      background-color: var(--primary-container);
+      border: 2px solid var(--primary);
+    }
+
+    .display-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .display-box.is-current .display-label {
+      color: var(--on-accent-red-soft);
+    }
+
+    .display-box.is-last .display-label {
+      color: var(--on-primary-container);
+    }
+
+    .ticket-hero-number {
+      font-family: var(--font-label);
+      font-weight: 600;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .display-box.is-current .ticket-hero-number {
+      font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+      color: var(--accent-red-dark);
+    }
+
+    .display-box.is-last .ticket-hero-number {
+      font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+      color: var(--on-primary-container);
+    }
+
+    .display-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Animação de destaque quando uma nova senha é chamada */
+    @keyframes callPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .is-calling-pulse {
+      animation: callPulse 0.65s var(--ease-out);
+    }
+
+    /* Barra de ações principais */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+
+    .primary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .btn-action {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-soft);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-action:active {
+      transform: translateY(1px);
+    }
+
+    .btn-generate {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-generate:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-attend {
+      background-color: var(--accent-red);
+      color: var(--on-accent-red);
+    }
+
+    .btn-attend:hover {
+      background-color: var(--accent-red-dark);
+    }
+
+    .btn-attend:disabled {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-reset {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-reset:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-reset.is-armed {
+      background-color: var(--accent-red-soft);
+      color: var(--on-accent-red-soft);
+      border-color: var(--accent-red);
+    }
+
+    /* Mensagem de retorno inline (substitui alert) */
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .feedback-banner.is-success {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-banner.is-call {
+      background-color: var(--accent-red-soft);
+      color: var(--on-accent-red-soft);
+    }
+
+    .feedback-banner.is-warning {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* =========================================================================
+       6. GRADE SECUNDÁRIA (MÍDIA + HISTÓRICO DE SENHAS)
+       ========================================================================= */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Entretenimento / Mídia */
+    .media-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .media-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .media-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-icon:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .media-stage {
+      border-radius: var(--rounded-lg);
+      background-color: var(--media-night);
+      color: var(--media-snow);
+      padding: var(--space-lg);
+      border: 2px solid var(--gold-border);
+      display: grid;
+      gap: var(--space-md);
+      min-height: 250px;
+      align-content: space-between;
+    }
+
+    .media-slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--header-pill-bg);
+      border: var(--header-pill-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .media-slide-body {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .media-illustration {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    .media-slide-title {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--media-snow);
+      line-height: 1.2;
+    }
+
+    .media-slide-desc {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--media-snow);
+      opacity: 0.92;
+      max-width: 55ch;
+    }
+
+    .media-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--header-pill-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    .media-dots {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .media-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--header-pill-bg-hover);
+      border: 0;
+      padding: 0;
+    }
+
+    .media-dot.is-active {
+      background-color: var(--media-gold-bright);
+      width: 24px;
+    }
+
+    .schedule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+    }
+
+    .schedule-time {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-tertiary-container);
+      background-color: var(--tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    /* Histórico de Senhas */
+    .history-stack {
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .history-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    @container (max-width: 440px) {
+      .history-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .history-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .count-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .ticket-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ticket-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      border: var(--border-soft);
+    }
+
+    .ticket-item.is-next {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .ticket-item.is-latest-called {
+      background-color: var(--accent-red-soft);
+      border-color: var(--accent-red);
+    }
+
+    .ticket-code {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .ticket-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .empty-state {
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* =========================================================================
+       7. RODAPÉ INFORMATIVO
+       ========================================================================= */
+    .panel-footer {
+      max-width: 1200px;
+      margin: 0 auto var(--space-xl);
+      padding: 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* =========================================================================
+       8. RESPONSIVIDADE E ACESSIBILIDADE
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+
+      .festive-header {
+        padding: var(--space-md);
+      }
+
+      .display-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .history-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .clock-pill {
+        align-items: flex-start;
+      }
+
+      .primary-actions {
+        width: 100%;
+      }
+
+      .btn-action {
+        flex: 1 1 100%;
+      }
+
+      .media-slide-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO FESTIVO -->
+  <header class="festive-header">
+    <div class="snow-overlay" aria-hidden="true"></div>
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Árvore de Natal minimalista -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L6 10h4l-5 7h14l-5-7h4L12 2z"></path>
+            <path d="M12 17v5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Parque de Diversões — Fila Virtual Mágica de Natal</h1>
+          <p class="brand-subtitle">Painel de Atendimento e Acompanhamento de Senhas</p>
+        </div>
+      </div>
+
+      <div class="header-utilities">
+        <div class="clock-pill" aria-label="Data e hora atual">
+          <span id="clockDate" class="clock-date">Carregando data…</span>
+          <span id="clockTime" class="clock-time">--:--:--</span>
+        </div>
+
+        <button type="button" id="toggleSoundBtn" class="btn-header-sound" onclick="toggleSound()" aria-pressed="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="soundLabel">Som: Ligado</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- PAINEL PRINCIPAL (DESTAQUE) E GERENCIAMENTO DA FILA -->
+    <section class="card hero-panel" aria-labelledby="main-panel-heading">
+      <div class="hero-header-row">
+        <div>
+          <p class="section-kicker">Painel Principal</p>
+          <h2 id="main-panel-heading" class="section-title">Chamada Atual e Status da Fila</h2>
+        </div>
+        <div class="queue-summary-badge" id="waitingBadge">
+          <span>0 senhas aguardando</span>
+        </div>
+      </div>
+
+      <div class="display-pair">
+        <!-- Senha em Atendimento -->
+        <div id="currentTicketBox" class="display-box is-current" aria-live="polite">
+          <span class="display-label">Senha em Atendimento</span>
+          <div id="currentTicket" class="ticket-hero-number">---</div>
+          <span id="currentTicketMeta" class="display-caption">Aguardando primeira chamada</span>
+        </div>
+
+        <!-- Última Senha Gerada -->
+        <div class="display-box is-last" aria-live="polite">
+          <span class="display-label">Última Senha Gerada</span>
+          <div id="lastGenerated" class="ticket-hero-number">---</div>
+          <span id="lastGeneratedMeta" class="display-caption">Nenhuma senha emitida ainda</span>
+        </div>
+      </div>
+
+      <!-- Botões Simples de Operação -->
+      <div class="controls-bar">
+        <div class="primary-actions">
+          <button type="button" id="generateTicketBtn" class="btn-action btn-generate" onclick="generateTicket()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+              <path d="M12 9v6"></path>
+              <path d="M9 12h6"></path>
+            </svg>
+            <span>Gerar Nova Senha</span>
+          </button>
+
+          <button type="button" id="attendTicketBtn" class="btn-action btn-attend" onclick="attendNextTicket()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span>Chamar Próxima Senha</span>
+          </button>
+        </div>
+
+        <button type="button" id="resetQueueBtn" class="btn-reset" onclick="resetQueue(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Reiniciar Fila</span>
+        </button>
+      </div>
+
+      <!-- Aviso inline (substitui alert/confirm) -->
+      <div id="queueFeedback" class="feedback-banner" role="status" aria-live="polite">
+        <span>Clique em “Gerar Nova Senha” para emitir o primeiro ingresso da fila virtual.</span>
+      </div>
+    </section>
+
+    <!-- GRADE INFERIOR: ENTRETENIMENTO / MÍDIA E HISTÓRICO DE SENHAS -->
+    <div class="lower-grid">
+
+      <!-- Entretenimento / Mídia -->
+      <section class="card media-card" aria-labelledby="media-heading">
+        <div class="media-header">
+          <div>
+            <p class="section-kicker">Entretenimento e Avisos</p>
+            <h2 id="media-heading" class="section-title">Programação Mágica do Parque</h2>
+          </div>
+
+          <div class="media-controls">
+            <button type="button" class="btn-icon" onclick="prevSlide()" aria-label="Anúncio anterior">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="playPauseMediaBtn" class="btn-icon" onclick="toggleMediaAutoplay()" aria-label="Pausar rotação automática">
+              <svg id="playPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"></rect>
+                <rect x="14" y="4" width="4" height="16"></rect>
+              </svg>
+            </button>
+            <button type="button" class="btn-icon" onclick="nextSlide()" aria-label="Próximo anúncio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Palco visual do carrossel -->
+        <div class="media-stage" aria-live="off">
+          <div id="mediaBadge" class="media-slide-badge">Destaque do Parque</div>
+
+          <div class="media-slide-body">
+            <div id="mediaIllustration" class="media-illustration" aria-hidden="true"></div>
+            <div>
+              <h3 id="mediaTitle" class="media-slide-title">Carrossel Encantado de Natal</h3>
+              <p id="mediaDesc" class="media-slide-desc">Apresente sua senha no embarque da Praça Central. Chegue com 5 minutos de antecedência quando seu número aparecer no painel.</p>
+            </div>
+          </div>
+
+          <div class="media-footer">
+            <span id="mediaTimeHint">Horário: 10h00 às 22h00</span>
+            <div class="media-dots" id="mediaDots" role="tablist" aria-label="Selecionar anúncio"></div>
+          </div>
+        </div>
+
+        <!-- Horários festivos rápidos -->
+        <ul class="schedule-list" aria-label="Programação especial de hoje">
+          <li class="schedule-item">
+            <span>Oficina de Cartinhas na Vila do Noel</span>
+            <span class="schedule-time">16h00</span>
+          </li>
+          <li class="schedule-item">
+            <span>Acendimento da Grande Árvore</span>
+            <span class="schedule-time">18h30</span>
+          </li>
+          <li class="schedule-item">
+            <span>Parada Luzes e Neve Mágica</span>
+            <span class="schedule-time">20h00</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Histórico de Senhas -->
+      <section class="history-stack" aria-labelledby="history-heading">
+        <div class="card">
+          <div style="margin-bottom: var(--space-md);">
+            <p class="section-kicker">Histórico de Atendimento</p>
+            <h2 id="history-heading" class="section-title">Senhas Emitidas e Chamadas</h2>
+          </div>
+
+          <div class="history-columns">
+            <!-- Coluna 1: Últimas senhas geradas (em fila) -->
+            <div>
+              <div class="history-card-header">
+                <strong>Em Fila (Emitidas)</strong>
+                <span id="waitingCountBadge" class="count-badge">0</span>
+              </div>
+              <ul id="generatedTicketsList" class="ticket-list" aria-label="Senhas aguardando na fila">
+                <li class="empty-state">Nenhuma senha na fila no momento.</li>
+              </ul>
+            </div>
+
+            <!-- Coluna 2: Últimas senhas chamadas -->
+            <div>
+              <div class="history-card-header">
+                <strong>Últimas Chamadas</strong>
+                <span id="attendedCountBadge" class="count-badge">0</span>
+              </div>
+              <ul id="attendedTicketsList" class="ticket-list" aria-label="Histórico de senhas chamadas">
+                <li class="empty-state">Nenhuma senha foi chamada ainda.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="panel-footer">
+    <span>Parque de Diversões — Fila Virtual Mágica de Natal</span>
+    <span>Atendimento em ordem de chegada (FIFO) • Alerta sonoro automático</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. ESTADO DA APLICAÇÃO
+       ========================================================================= */
+    const MAX_DISPLAYED_TICKETS = 8;
+    const TICKET_PREFIX = `N-`;
+
+    let appState = {
+      ticketCounter: 1001,
+      waitingQueue: [],     // Cada item: { code: 'N-1001', issuedAt: '14:20' }
+      attendedHistory: [],  // Cada item: { code: 'N-1001', calledAt: '14:22' }
+      currentTicket: null,  // { code: 'N-1001', calledAt: '14:22' }
+      lastGenerated: null,  // { code: 'N-1001', issuedAt: '14:20' }
+      soundEnabled: true
+    };
+
+    let currentSlideIndex = 0;
+    let mediaAutoplay = true;
+    let mediaIntervalId = null;
+    let audioCtx = null;
+
+    /* =========================================================================
+       2. CONTEÚDO DO CARROSSEL DE MÍDIA E ATRAÇÕES
+       ========================================================================= */
+    const MEDIA_SLIDES = [
+      {
+        badge: `Atração Principal`,
+        title: `Carrossel Encantado de Natal`,
+        desc: `Apresente sua senha no embarque da Praça Central. Chegue com 5 minutos de antecedência quando seu número aparecer no painel.`,
+        hint: `Funcionamento: 10h00 às 22h00`,
+        svg: `<svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="42" r="38" fill="var(--primary)" stroke="var(--media-gold-bright)" stroke-width="2.5"/>
+          <path d="M42 16L22 36h40L42 16Z" fill="var(--media-red-bright)" stroke="var(--media-snow)" stroke-width="2"/>
+          <rect x="26" y="36" width="32" height="24" rx="3" fill="var(--media-snow)" fill-opacity="0.16" stroke="var(--media-snow)" stroke-width="2"/>
+          <line x1="34" y1="36" x2="34" y2="60" stroke="var(--media-gold-bright)" stroke-width="2.5"/>
+          <line x1="50" y1="36" x2="50" y2="60" stroke="var(--media-gold-bright)" stroke-width="2.5"/>
+          <rect x="20" y="60" width="44" height="6" rx="3" fill="var(--media-gold-bright)"/>
+        </svg>`
+      },
+      {
+        badge: `Show Especial`,
+        title: `Parada Luzes e Neve Mágica`,
+        desc: `Hoje às 20h00 na Alameda Principal! Traga toda a família para assistir ao desfile iluminado com nevasca artificial.`,
+        hint: `Sessão única hoje às 20h00`,
+        svg: `<svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="42" r="38" fill="var(--accent-red-dark)" stroke="var(--media-gold-bright)" stroke-width="2.5"/>
+          <path d="M42 16v52M16 42h52M24 24l36 36M60 24L24 60" stroke="var(--media-snow)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="42" r="8" fill="var(--media-gold-bright)"/>
+        </svg>`
+      },
+      {
+        badge: `Gastronomia Festiva`,
+        title: `Vila do Chocolate Quente e Biscoitos`,
+        desc: `Enquanto aguarda sua senha ser chamada, aproveite a estação de chocolate quente artesanal ao lado do Coreto Dourado.`,
+        hint: `Aberto até as 22h30`,
+        svg: `<svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="42" r="38" fill="var(--primary)" stroke="var(--media-gold-bright)" stroke-width="2.5"/>
+          <rect x="26" y="34" width="28" height="26" rx="6" fill="var(--media-snow)"/>
+          <path d="M54 39h6a5 5 0 0 1 0 10h-6" stroke="var(--media-snow)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M34 26c0-4 4-4 4-8M44 26c0-4 4-4 4-8" stroke="var(--media-gold-bright)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        badge: `Dica de Atendimento`,
+        title: `Fique Atento ao Painel e ao Sino`,
+        desc: `Cada senha é chamada na ordem de retirada com um alerta sonoro. Caso perca a chamada, procure o balcão de informações.`,
+        hint: `Atendimento rápido e organizado`,
+        svg: `<svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="42" r="38" fill="var(--accent-red)" stroke="var(--media-gold-bright)" stroke-width="2.5"/>
+          <path d="M42 20c-8 0-14 6.5-14 14.5v10.5l-4 5h36l-4-5V34.5C56 26.5 50 20 42 20Z" fill="var(--media-gold-bright)"/>
+          <circle cx="42" cy="56" r="5" fill="var(--media-snow)"/>
+        </svg>`
+      }
+    ];
+
+    /* =========================================================================
+       3. RELÓGIO EM TEMPO REAL (DATA E HORA)
+       ========================================================================= */
+    function updateClock() {
+      const now = new Date();
+      const dateEl = document.getElementById('clockDate');
+      const timeEl = document.getElementById('clockTime');
+
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('pt-BR', {
+          weekday: 'long',
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString('pt-BR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
+    }
+
+    function formatShortTime(dateObj) {
+      return dateObj.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    /* =========================================================================
+       4. ALERTA SONORO FESTIVO (WEB AUDIO API)
+       ========================================================================= */
+    function playFestiveChime() {
+      if (!appState.soundEnabled) return;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      try {
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        // Acorde festivo simples de sino (Sol5 -> Si5 -> Ré6)
+        const notes = [
+          { freq: 783.99, start: 0, duration: 0.25 },
+          { freq: 987.77, start: 0.14, duration: 0.28 },
+          { freq: 1174.66, start: 0.28, duration: 0.45 }
+        ];
+
+        notes.forEach(function(note) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(note.freq, now + note.start);
+
+          gain.gain.setValueAtTime(0.001, now + note.start);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + note.start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + note.start + note.duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + note.start);
+          osc.stop(now + note.start + note.duration + 0.05);
+        });
+      } catch (err) {
+        // Falha silenciosa caso o navegador restrinja áudio automático
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      renderSoundButton();
+      persistState();
+    }
+
+    function renderSoundButton() {
+      const btn = document.getElementById('toggleSoundBtn');
+      const label = document.getElementById('soundLabel');
+      if (btn) {
+        btn.setAttribute('aria-pressed', appState.soundEnabled ? 'true' : 'false');
+      }
+      if (label) {
+        label.textContent = appState.soundEnabled ? `Som: Ligado` : `Som: Mudo`;
+      }
+    }
+
+    /* =========================================================================
+       5. OPERAÇÕES DA FILA VIRTUAL (GERAR, CHAMAR, REINICIAR)
+       ========================================================================= */
+    function generateTicket() {
+      const code = `${TICKET_PREFIX}${appState.ticketCounter}`;
+      appState.ticketCounter += 1;
+
+      const newTicket = {
+        code: code,
+        issuedAt: formatShortTime(new Date())
+      };
+
+      // Adiciona ao fim da fila (ordem de chegada FIFO)
+      appState.waitingQueue.push(newTicket);
+      appState.lastGenerated = newTicket;
+
+      // Desarma confirmação de reset se estivesse armada
+      disarmResetButton();
+
+      renderPanel();
+      showFeedback(`Senha ${code} gerada e adicionada à fila!`, `is-success`);
+      persistState();
+    }
+
+    function attendNextTicket() {
+      disarmResetButton();
+
+      if (appState.waitingQueue.length === 0) {
+        showFeedback(`Nenhuma senha aguardando na fila. Clique em “Gerar Nova Senha” para emitir uma.`, `is-warning`);
+        return;
+      }
+
+      // Remove o primeiro da fila (FIFO)
+      const nextTicket = appState.waitingQueue.shift();
+      const calledRecord = {
+        code: nextTicket.code,
+        calledAt: formatShortTime(new Date())
+      };
+
+      appState.currentTicket = calledRecord;
+      appState.attendedHistory.unshift(calledRecord);
+
+      if (appState.attendedHistory.length > 30) {
+        appState.attendedHistory = appState.attendedHistory.slice(0, 30);
+      }
+
+      playFestiveChime();
+      triggerCallPulse();
+      renderPanel();
+      showFeedback(`Chamando senha ${calledRecord.code} para atendimento!`, `is-call`);
+      persistState();
+    }
+
+    function resetQueue(btn) {
+      if (!btn) return;
+
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('is-armed');
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Confirmar Reinício`;
+        showFeedback(`Clique novamente em “Confirmar Reinício” para zerar toda a fila.`, `is-warning`);
+        return;
+      }
+
+      appState.ticketCounter = 1001;
+      appState.waitingQueue = [];
+      appState.attendedHistory = [];
+      appState.currentTicket = null;
+      appState.lastGenerated = null;
+
+      disarmResetButton();
+      renderPanel();
+      showFeedback(`Fila reiniciada! Pronta para emitir a senha N-1001.`, `is-success`);
+      persistState();
+    }
+
+    function disarmResetButton() {
+      const btn = document.getElementById('resetQueueBtn');
+      if (!btn) return;
+      btn.dataset.armed = 'false';
+      btn.classList.remove('is-armed');
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `Reiniciar Fila`;
+    }
+
+    function triggerCallPulse() {
+      const box = document.getElementById('currentTicketBox');
+      if (!box) return;
+      box.classList.remove('is-calling-pulse');
+      // Força reflow para reiniciar a animação quando chamado em sequência
+      void box.offsetWidth;
+      box.classList.add('is-calling-pulse');
+    }
+
+    function showFeedback(message, typeClass) {
+      const banner = document.getElementById('queueFeedback');
+      if (!banner) return;
+      banner.className = `feedback-banner ${typeClass || ''}`.trim();
+      banner.textContent = message;
+    }
+
+    /* =========================================================================
+       6. ATUALIZAÇÃO VISUAL DO PAINEL E HISTÓRICO
+       ========================================================================= */
+    function renderPanel() {
+      const currentEl = document.getElementById('currentTicket');
+      const currentMetaEl = document.getElementById('currentTicketMeta');
+      const lastEl = document.getElementById('lastGenerated');
+      const lastMetaEl = document.getElementById('lastGeneratedMeta');
+      const waitingBadge = document.getElementById('waitingBadge');
+      const attendBtn = document.getElementById('attendTicketBtn');
+
+      if (currentEl && currentMetaEl) {
+        if (appState.currentTicket) {
+          currentEl.textContent = appState.currentTicket.code;
+          currentMetaEl.textContent = `Chamada às ${appState.currentTicket.calledAt}`;
+        } else {
+          currentEl.textContent = `---`;
+          currentMetaEl.textContent = `Aguardando primeira chamada`;
+        }
+      }
+
+      if (lastEl && lastMetaEl) {
+        if (appState.lastGenerated) {
+          lastEl.textContent = appState.lastGenerated.code;
+          lastMetaEl.textContent = `Emitida às ${appState.lastGenerated.issuedAt}`;
+        } else {
+          lastEl.textContent = `---`;
+          lastMetaEl.textContent = `Nenhuma senha emitida ainda`;
+        }
+      }
+
+      const waitingCount = appState.waitingQueue.length;
+      if (waitingBadge) {
+        waitingBadge.textContent = waitingCount === 1
+          ? `1 senha aguardando`
+          : `${waitingCount} senhas aguardando`;
+      }
+
+      if (attendBtn) {
+        attendBtn.disabled = waitingCount === 0;
+      }
+
+      renderTicketLists();
+      renderSoundButton();
+    }
+
+    function renderTicketLists() {
+      const generatedListEl = document.getElementById('generatedTicketsList');
+      const attendedListEl = document.getElementById('attendedTicketsList');
+      const waitingCountBadge = document.getElementById('waitingCountBadge');
+      const attendedCountBadge = document.getElementById('attendedCountBadge');
+
+      if (waitingCountBadge) {
+        waitingCountBadge.textContent = String(appState.waitingQueue.length);
+      }
+      if (attendedCountBadge) {
+        attendedCountBadge.textContent = String(appState.attendedHistory.length);
+      }
+
+      if (generatedListEl) {
+        generatedListEl.innerHTML = '';
+        if (appState.waitingQueue.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'empty-state';
+          emptyLi.textContent = `Nenhuma senha na fila no momento.`;
+          generatedListEl.appendChild(emptyLi);
+        } else {
+          const toShow = appState.waitingQueue.slice(0, MAX_DISPLAYED_TICKETS);
+          toShow.forEach(function(item, index) {
+            const li = document.createElement('li');
+            li.className = index === 0 ? 'ticket-item is-next' : 'ticket-item';
+
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'ticket-code';
+            codeSpan.textContent = item.code;
+
+            const metaSpan = document.createElement('span');
+            metaSpan.className = 'ticket-meta';
+            metaSpan.textContent = index === 0 ? `Próxima • ${item.issuedAt}` : `Emitida ${item.issuedAt}`;
+
+            li.appendChild(codeSpan);
+            li.appendChild(metaSpan);
+            generatedListEl.appendChild(li);
+          });
+        }
+      }
+
+      if (attendedListEl) {
+        attendedListEl.innerHTML = '';
+        if (appState.attendedHistory.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'empty-state';
+          emptyLi.textContent = `Nenhuma senha foi chamada ainda.`;
+          attendedListEl.appendChild(emptyLi);
+        } else {
+          const toShow = appState.attendedHistory.slice(0, MAX_DISPLAYED_TICKETS);
+          toShow.forEach(function(item, index) {
+            const li = document.createElement('li');
+            li.className = index === 0 ? 'ticket-item is-latest-called' : 'ticket-item';
+
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'ticket-code';
+            codeSpan.textContent = item.code;
+
+            const metaSpan = document.createElement('span');
+            metaSpan.className = 'ticket-meta';
+            metaSpan.textContent = index === 0 ? `Atual • ${item.calledAt}` : `Chamada ${item.calledAt}`;
+
+            li.appendChild(codeSpan);
+            li.appendChild(metaSpan);
+            attendedListEl.appendChild(li);
+          });
+        }
+      }
+    }
+
+    /* =========================================================================
+       7. CARROSSEL DE MÍDIA E ATRAÇÕES
+       ========================================================================= */
+    function renderSlide(index) {
+      const slide = MEDIA_SLIDES[index];
+      if (!slide) return;
+
+      const badgeEl = document.getElementById('mediaBadge');
+      const titleEl = document.getElementById('mediaTitle');
+      const descEl = document.getElementById('mediaDesc');
+      const hintEl = document.getElementById('mediaTimeHint');
+      const illuEl = document.getElementById('mediaIllustration');
+      const dotsEl = document.getElementById('mediaDots');
+
+      if (badgeEl) badgeEl.textContent = slide.badge;
+      if (titleEl) titleEl.textContent = slide.title;
+      if (descEl) descEl.textContent = slide.desc;
+      if (hintEl) hintEl.textContent = slide.hint;
+      if (illuEl) illuEl.innerHTML = slide.svg;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        MEDIA_SLIDES.forEach(function(_, i) {
+          const dotBtn = document.createElement('button');
+          dotBtn.type = 'button';
+          dotBtn.className = i === index ? 'media-dot is-active' : 'media-dot';
+          dotBtn.setAttribute('aria-label', `Ver anúncio ${i + 1}`);
+          dotBtn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+          dotBtn.onclick = function() {
+            goToSlide(i);
+          };
+          dotsEl.appendChild(dotBtn);
+        });
+      }
+    }
+
+    function nextSlide() {
+      currentSlideIndex = (currentSlideIndex + 1) % MEDIA_SLIDES.length;
+      renderSlide(currentSlideIndex);
+    }
+
+    function prevSlide() {
+      currentSlideIndex = (currentSlideIndex - 1 + MEDIA_SLIDES.length) % MEDIA_SLIDES.length;
+      renderSlide(currentSlideIndex);
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      renderSlide(currentSlideIndex);
+    }
+
+    function startMediaAutoplay() {
+      stopMediaAutoplay();
+      if (mediaAutoplay) {
+        mediaIntervalId = setInterval(nextSlide, 6000);
+      }
+    }
+
+    function stopMediaAutoplay() {
+      if (mediaIntervalId !== null) {
+        clearInterval(mediaIntervalId);
+        mediaIntervalId = null;
+      }
+    }
+
+    function toggleMediaAutoplay() {
+      mediaAutoplay = !mediaAutoplay;
+      const btn = document.getElementById('playPauseMediaBtn');
+      const icon = document.getElementById('playPauseIcon');
+
+      if (mediaAutoplay) {
+        startMediaAutoplay();
+        if (btn) btn.setAttribute('aria-label', `Pausar rotação automática`);
+        if (icon) {
+          icon.innerHTML = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+        }
+      } else {
+        stopMediaAutoplay();
+        if (btn) btn.setAttribute('aria-label', `Retomar rotação automática`);
+        if (icon) {
+          icon.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       8. PERSISTÊNCIA DE ESTADO E INICIALIZAÇÃO
+       ========================================================================= */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignora erros de gravação fora do host
+        }
+      }
+    }
+
+    async function initApp() {
+      // Inicia relógio imediatamente
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Inicia carrossel de mídia
+      renderSlide(currentSlideIndex);
+      startMediaAutoplay();
+
+      // Carrega estado salvo (se disponível via notebookAppApi)
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.ticketCounter === 'number') appState.ticketCounter = saved.ticketCounter;
+            if (Array.isArray(saved.waitingQueue)) appState.waitingQueue = saved.waitingQueue;
+            if (Array.isArray(saved.attendedHistory)) appState.attendedHistory = saved.attendedHistory;
+            if (saved.currentTicket !== undefined) appState.currentTicket = saved.currentTicket;
+            if (saved.lastGenerated !== undefined) appState.lastGenerated = saved.lastGenerated;
+            if (typeof saved.soundEnabled === 'boolean') appState.soundEnabled = saved.soundEnabled;
+          }
+        } catch (err) {
+          // Segue com estado inicial limpo
+        }
+      }
+
+      renderPanel();
+
+      if (appState.currentTicket || appState.waitingQueue.length > 0) {
+        showFeedback(`Fila restaurada com ${appState.waitingQueue.length} senha(s) aguardando.`, `is-success`);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
