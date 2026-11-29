@@ -47,4 +47,5 @@ Projeto desenvolvido com base nas diretrizes de sistemas de atendimento e otimiz
 
 Desenvolvido por **Bruno Oliveira**  
 - GitHub: [@sBruno-Oliveiira] (https://github.com/Bruno-Oliveiira))
+- **Abrir painel**: (https://bruno-oliveiira.github.io/Painel-de-atendimento/)
   
